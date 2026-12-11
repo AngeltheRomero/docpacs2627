@@ -2,21 +2,15 @@ const express = require("express");
 const sessions = require('express-session');
 const app = express();
 
-app.get("/chat", (req, res) => {
-    res.send("Yo");
+app.get("/", (req, res) => {
+    res.send("Go visit http://localhost:3898 for more content!");
 });
 
-//db.exec(`
-//    CREATE TABLE IF NOT EXISTS users(
-//    id INTEGER PRIMARY KEY,
-//    username TEXT UNIQUE,
-//    password_hash TEXT,
-//    created_at TEXT DEFAULT CURRENT_TIMESTAMP
-//    )
-//`);
+app.get("/chat", (req, res) => {
+    res.send("Yo, it's a workin progress");
+});
 
-
-const PORT = 9804; app.listen(PORT, function (err) {
+const PORT = 3898; app.listen(PORT, function (err) {
     if (err) console.log("Error in server setup")
-    console.log('Server is running on http://localhost:9804');
+    console.log('Server is running on http://localhost:3898');
 });
