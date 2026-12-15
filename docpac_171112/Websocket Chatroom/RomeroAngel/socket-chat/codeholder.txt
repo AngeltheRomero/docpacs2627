@@ -1,0 +1,73 @@
+db.get(
+    'SELECT id FROM users WHERE username = ?',
+    [trimmedUsername],
+    (err, row) => {
+        if (existingUser) {
+            res.status(400).render('register', {
+                title: "Can't Use That Username!",
+                error: "Sorry! But that username is already in use!",
+                message: "No Can Do! That Username Is In Use! Maybe Try Altering Some Things"
+            });
+        }
+    }
+);
+
+
+
+ if (row) {
+                    res.status(400).render('register', {
+                        title: "Can't Use That Username!",
+                        error: "Sorry! But that username is already in use!",
+                        message: "No Can Do! That Username Is In Use! Maybe Try Altering Some Things"
+                    });
+                }
+
+
+
+
+
+
+
+
+  const passwordMatches = bcrypt.compareSync(trimmedPassword, row.password_hash);            
+
+
+    const passwordMatches = bcrypt.compareSync(trimmedPassword, row.password_hash);  
+
+
+
+     if (user) {
+
+            return res.status(400).render('login', {
+                title: "Login Failed!",
+                message: "We can't find ya! Try Again!",
+                error: "Invalid username or password!!!"
+            });
+        }
+
+
+        const passwordMatches = bcrypt.compareSync(trimmedPassword, user.password_hash);
+
+
+
+
+                if (passwordMatches) {
+                        req.session.userId = row.id;
+                        req.session.username = row.username;
+                        res.redirect("/chat");
+                    }
+
+                    else {
+                        return res.status(400).render('login', {
+                            title: "Login Failed!",
+                            message: "We can't find ya! Try Again!",
+                            error: "Invalid username or password!!!"
+                        });
+                    }
+                }
+
+                 if (passwordMatches) {
+                        req.session.userId = row.id;
+                        req.session.username = row.username;
+                        res.redirect("/chat");
+                    }
