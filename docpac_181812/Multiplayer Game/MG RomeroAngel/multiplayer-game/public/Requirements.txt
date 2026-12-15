@@ -1,0 +1,168 @@
+Game ideas I Can Think Of:
+
+Lesson Given Examples:
+    Tic-tac-toe
+    Connect Four
+    Checkers-like board game
+    Grid-based racing
+    Two-player reaction game
+    Shared maze
+    Tag
+    Pong
+    Tank duel
+    Turn-based battle
+    Card comparison game
+    Territory-capture game
+    Cooperative obstacle game
+
+
+Requirements For Joining/starting The Game:
+ 	How many players are connected
+ 	How many players are required
+ 	Which player the current browser controls
+ 	Whether the game is ready
+ 	Whether the game has started
+	The required number of players has joined.
+	All players have selected Ready.
+	One host starts the match after enough players join.
+
+Requirements For Player Action:
+
+Validation may include:
+	Correct data type
+	Valid numerical range
+	Allowed string value
+	Player belongs to the match
+	Match has started
+	Match has not ended
+	Correct turn
+	Action allowed in current phase
+	Destination is valid
+	Movement does not exceed the allowed speed
+	Player has not already acted
+	Required target exists
+
+Invalid actions should:
+	Be ignored or rejected
+	Leave the official game state unchanged
+	Avoid crashing the server
+	Optionally return a safe error event to the requesting player
+
+
+Requirements For Game Over Requirements:
+
+A game-over condition might be:
+	A player reaches a target score.
+	A player reaches the goal.
+	One player remains.
+	A board contains a winning pattern.
+	No legal moves remain.
+	A timer reaches zero.
+	One player loses all health.
+	Both players complete the objective.
+When the game ends, the server must:
+	Stop accepting normal gameplay actions.
+	Store the final result.
+	Identify the winner, loser, or draw.
+	Broadcast a game-over event or final state.
+	Cause all clients to display the same result.
+	Provide a way to reset or start a new match.
+
+Requirements For Reset:
+
+ The game must be able to reset after:
+	A normal game over, or
+	A required player disconnects
+A reset must restore all necessary server state, such as:
+	Player positions
+	Scores
+	Board contents
+	Health
+	Turn
+	Winner
+	Timer
+	Game-over flag
+	Ready state
+The reset may occur:
+	Automatically
+	After all remaining players choose Ready
+	After one approved reset request
+	After the correct number of players reconnects
+The interface must clearly communicate that the game has reset.
+
+
+
+Requirements For Disconnect:
+
+Approved fundamental responses include:
+	End the match and declare the remaining player the winner.
+	Cancel and reset the match.
+	Pause and wait for a replacement.
+	Remove the player if the game supports more than two players.
+The chosen rule must be documented and applied consistently.
+The server must:
+	Remove the disconnected socket from player tracking.
+	Update the shared game state.
+	Notify remaining clients.
+	Avoid leaving the match permanently stuck.
+	Permit another valid game to begin.
+Closing a tab, refreshing a page, losing a network connection, and stopping the browser may all cause a disconnect.
+
+
+Socket.io Event Plans:
+
+Event	            Direction	                 Purpose
+joinGame	     Client to server	    Request to become a player
+playerAssigned	     Server to client	    Report the local player identity
+playerList	     Server to clients	    Report connected players
+gameStarted	     Server to clients	    Announce the official start
+playerAction	     Client to server	    Request one gameplay action
+stateUpdate	     Server to clients	    Send the accepted game state
+actionRejected	     Server to one client   Explain an invalid action
+gameOver	     Server to clients	    Report the final result
+resetGame	     Client to server	    Request a reset
+gameReset	     Server to clients	    Send the restored game state
+playerLeft	     Server to clients	    Report a disconnect
+
+You do not have to use these exact names.
+Your names must make the communication flow understandable.
+
+
+
+Requirements For:
+
+
+Requirements For:
+
+
+1. Validation: The server should be able to read and perform the correct actions.
+For example, a block is a block, no damage taken. it should take that if statement and properly apply it to the current
+match being processed. And an attack deals the damage corresponding with the selected attack move.
+
+2. playerAction should be like the following
+if attack -> atttack the opponent mon, but the opponent must stay neutral and remain idle. Once they take the hit, 
+their hp decreases and the attack player turn is now done and they must wait think of it like this flow:
+          Game Starts
+		       |
+			Player 1/2 turn
+			    |
+		Player chooses a move 
+			|           |  
+		If attack	 If block
+		   |            |
+	 They attack      They Stay idle 
+	 the opponent	  with the "block" status and their turn is over (status removes after one turn)
+	     |                     |
+Opponent takes damage -> The opponent chooses a move
+the attacking player       |                |
+turn is now over        If Attack          If block
+        |                   |                  |
+if Opponent Blocks  They attack the        They gain the blocked status (status removes after one turn)
+No Damage           idle player as                     |   
+is done to			their turn is over		       If Both block
+the opponent        and players hp decreases            |
+										Both players turns don't 
+										do damage and their status removes
+					                          		
+3. What if a player disconnects:
+The Player that disconnects gets an Automatic loss as the player still in the matchgets an Automatic win.
