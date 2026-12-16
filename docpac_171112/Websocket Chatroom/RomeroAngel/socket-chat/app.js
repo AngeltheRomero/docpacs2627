@@ -1,4 +1,6 @@
 const express = require("express");
+const { createServer } = require('node:http');
+const { Server } = require('socket.io');
 const bcrypt = require("bcrypt");
 const session = require('express-session');
 const db = require('./database.js');
@@ -36,16 +38,20 @@ app.get("/", (req, res) => {
 
 app.get("/chat", isAuthenticated, (req, res) => {
     res.render("chat", {
-        title: "Hi! Welcome!",
-        message: "One of two is incorrect!",
-        error: "An error occurred, something is wrong, try again!"
+        title: "Here is the chat page!",
+        message: "Hi! Welcome!",
+        error: "One of two is incorrect! Try again!"
     });
 });
 
-const PORT = 3898; app.listen(PORT, function (err) {
+const server = createServer(app);
+const io = new Server(server);
+
+const PORT = 3898; server.listen(PORT, function (err) {
     if (err) console.log("Error in server setup")
     console.log('Server is running on http://localhost:3898')
 });
+
 
 // GET Register Route
 app.get("/register", (req, res) => {
