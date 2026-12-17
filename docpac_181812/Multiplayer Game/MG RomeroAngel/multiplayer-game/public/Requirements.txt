@@ -135,6 +135,8 @@ Requirements For:
 Requirements For:
 
 
+Flow and how this will work:
+
 1. Validation: The server should be able to read and perform the correct actions.
 For example, a block is a block, no damage taken. it should take that if statement and properly apply it to the current
 match being processed. And an attack deals the damage corresponding with the selected attack move.
@@ -165,4 +167,4 @@ the opponent        and players hp decreases            |
 										do damage and their status removes
 					                          		
 3. What if a player disconnects:
-The Player that disconnects gets an Automatic loss as the player still in the matchgets an Automatic win.
+The Player that disconnects gets an Automatic loss as the player still in the match gets an Automatic win.
