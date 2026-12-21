@@ -31,6 +31,7 @@ Well unfortunately the lsit of things this game will not include are the followi
 -Sprite Art
 -Sprite Effects
 -Possible Music
+-Sound Effects?
 -Nice Interface
 -Menu for title and for battle room
 
