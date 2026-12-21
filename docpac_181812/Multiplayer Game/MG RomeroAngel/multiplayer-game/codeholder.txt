@@ -1,0 +1,16 @@
+//const PORT = 3898;
+
+//socket.emit('Player1'); {
+//    console.log("This Is A Player")
+//}
+//socket.emit('Player2');
+//
+//
+//setInterval(() => {
+//    io.sockets.emit('state', gameState);
+//}, 1000 / 60);
+
+
+//server.listen(PORT, 'localhost', () => {
+//    console.log(`Server running at http://localhost:${PORT}/`);
+//});

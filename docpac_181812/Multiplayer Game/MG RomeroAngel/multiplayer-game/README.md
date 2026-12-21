@@ -32,8 +32,9 @@ Well unfortunately the lsit of things this game will not include are the followi
 -Sprite Effects
 -Possible Music
 -Nice Interface
+-Menu for title and for battle room
 
 
 :3
-- Obi
+-Obi
 
