@@ -12,14 +12,15 @@ creature is selected, no one should be able to start a battle with out a creatur
 
 ## How Do We Make This Beginner Friendly?
 
+
+## What If I'm Not Ready And Need To Learn!
+
 ## How Does one Join A Battle?
 Simple we make a button sending you to the battle menu, here you'll que for one or make one. 
 Once that is made you will see a "Join Battle!" button if you are another player seeing the 
 
-## What If I'm Not Ready And Need To Learn!
-
 ### What Will Not Be Included!
-Well unfortunately the lsit of things this game will not include are the following:
+Well unfortunately the list of things this game will not include are the following:
 -Type Match Ups (typing as a whole)
 -Super Effective Moves
 -Items
@@ -34,8 +35,20 @@ Well unfortunately the lsit of things this game will not include are the followi
 -Sound Effects?
 -Nice Interface
 -Menu for title and for battle room
+<<<<<<< Updated upstream
 
 
 :3
 -Obi
 
+=======
+
+
+
+
+
+
+
+:3
+-Obi
+>>>>>>> Stashed changes
