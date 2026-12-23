@@ -33,7 +33,7 @@ function isAuthenticated(req, res, next) {
 
 
 app.get("/", (req, res) => {
-    res.send("Go visit http://localhost:3898/chat for more content!");
+    res.send("Go visit http://localhost:3283/chat for more content!");
 });
 
 app.get("/chat", isAuthenticated, (req, res) => {
@@ -47,9 +47,9 @@ app.get("/chat", isAuthenticated, (req, res) => {
 const server = createServer(app);
 const io = new Server(server);
 
-const PORT = 3898; server.listen(PORT, function (err) {
+const PORT = 3283; server.listen(PORT, function (err) {
     if (err) console.log("Error in server setup")
-    console.log('Server is running on http://localhost:3898')
+    console.log('Server is running on http://localhost:3283')
 });
 
 
